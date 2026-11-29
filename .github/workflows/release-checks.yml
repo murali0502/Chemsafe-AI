@@ -41,11 +41,3 @@ jobs:
           trap 'kill "$server_pid"' EXIT
           curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:8514/ -o /dev/null
           node scripts/smoke.cjs
-      - name: Trigger Netlify build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
-        run: |
-          if [ -n "$NETLIFY_BUILD_HOOK" ]; then
-            curl --fail --silent --show-error --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"
-          fi
